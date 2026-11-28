@@ -4,7 +4,7 @@
 **Source métier :** `responses.md` (réponses du gestionnaire R1 à R13)  
 **Équipe :** Amira Midani, Eya Ibn Abdelhedi, Ghofrane Araar
 
-En tant que **caissier**, je veux **retirer le jour même une absence causée par une mauvaise lecture de carte** afin de **éviter de sanctionner injustement un étudiant**.
+En tant que **caissier**, je veux **retirer le jour même une absence causée par une mauvaise lecture de carte** afin d’**éviter de sanctionner injustement un étudiant**.
 
 **Exigences et règles liées :** REQ-F-09 ; RM-18, RM-21, RM-22.
 

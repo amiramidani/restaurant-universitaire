@@ -4,7 +4,7 @@
 **Source métier :** `responses.md` (réponses du gestionnaire R1 à R13)  
 **Équipe :** Amira Midani, Eya Ibn Abdelhedi, Ghofrane Araar
 
-En tant que **chef de cuisine**, je veux **enregistrer le menu d’un service** afin de **informer le restaurant du menu prévu**.
+En tant que **chef de cuisine**, je veux **enregistrer le menu d’un service** afin d’**informer le restaurant du menu prévu**.
 
 **Exigences et règles liées :** REQ-F-03 ; RM-17.
 

@@ -1,18 +1,18 @@
-# Exigences v2 — Restaurant universitaire : réservation des repas
+# Exigences — Restaurant universitaire : réservation des repas
 
 **Projet :** Sujet 8 — Restaurant universitaire  
 **Équipe :** Amira Midani, Eya Ibn Abdelhedi, Ghofrane Araar  
-**Livrable :** TP2 — Exigences 
+**Livrable :** TP2 — Exigences et règles métier
 
 ## 1. Sources et conventions
 
-- **Demande initiale / TP1 :** besoins du restaurant et exigences v1 décrites dans `tp/TP1-cadrage.md`.
+- **Demande initiale / TP1 :** besoins du restaurant et exigences du cadrage décrites dans `tp/TP1-cadrage.md`.
 - **R1 à R13 :** réponses numérotées du gestionnaire dans `responses.md`, à la racine du dépôt.
 - **Conventions :** `REQ-F` désigne une exigence fonctionnelle, `REQ-NF` une exigence non fonctionnelle et `RM` une règle métier. Les statuts sont indiqués dans les tableaux.
 
-## 2. Exigences fonctionnelles 
+## 2. Exigences fonctionnelles
 
-| ID | Exigence  | Évolution / source |
+| ID | Exigence | Évolution / source |
 |---|---|---|
 | **REQ-F-01** | Le système doit permettre à un étudiant titulaire d'une carte du restaurant de réserver un déjeuner ou un dîner éligible ; la confirmation de la réservation est immédiate. | **Modifiée — R1, R2, R4, R5** (précise l'acteur et le service) |
 | **REQ-F-02** | Le système doit permettre au caissier de contrôler à l'entrée, par lecture de la carte, qu'un repas a été réservé et de l'enregistrer comme « pris ». | **Modifiée — R2, R9** (précise « contrôler l'entrée ») |
@@ -27,14 +27,14 @@
 | **REQ-F-11** | Le système doit exploiter les étudiants et leurs cartes importés depuis la scolarité, ainsi que la liste des résidents importée depuis la cité universitaire. | **Nouvelle — R12** (le mécanisme d'import reste à préciser) |
 | **REQ-F-12** | Le système doit limiter les actions aux rôles autorisés : étudiant, caissier, chef de cuisine et gestionnaire, selon leurs responsabilités. | **Nouvelle — R9, R10** (mécanisme d'authentification non spécifié) |
 
-## 3. Exigences non fonctionnelles — version 2
+## 3. Exigences non fonctionnelles
 
-| ID | Exigence v2 | Évolution / source |
+| ID | Exigence | Évolution / source |
 |---|---|---|
 | **REQ-NF-01** | L'application doit être accessible depuis un téléphone. | **Inchangée — demande initiale / TP1** |
 | **REQ-NF-02** | L'application doit être simple à utiliser. Les indicateurs et seuils d'ergonomie restent à faire valider par le client. | **Inchangée — demande initiale / TP1 ; critères à préciser** |
 
-## 4. Règles métier — version 2
+## 4. Règles métier
 
 ### 4.1. Cartes, tickets et réservation
 
@@ -73,12 +73,12 @@
 - **RM-24** — Pour une semaine : **taux d'absence hebdomadaire** = `total des absences / total des repas réservés` (et non la moyenne simple des taux par service). *(R10)*
 - **RM-25** — Les données initiales sur les étudiants et leurs cartes viennent de la scolarité ; les données de résidence viennent de la cité universitaire. *(R12)*
 
-## 5. Hors périmètre de la première version (avec source)
+## 5. Hors périmètre du projet (périmètre actuel) (avec source)
 
 - **Paiement par le personnel et les invités dans l'application :** ils paient à la caisse, hors application. *(R1)*
 - **Modification directe d'une réservation :** annulation suivie d'une nouvelle réservation seulement. *(R3)*
 - **Suppression de menus :** interdite. *(R6)*
-- **Choix d'un menu végétarien au moment de réserver :** explicitement reporté hors de la première version. *(R13)*
+- **Choix d'un menu végétarien au moment de réserver :** reporté hors du périmètre actuel. *(R13)*
 
 ## 6. Questions ouvertes / points à préciser
 

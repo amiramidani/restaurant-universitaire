@@ -4,7 +4,7 @@
 **Source métier :** `responses.md` (réponses du gestionnaire R1 à R13)  
 **Équipe :** Amira Midani, Eya Ibn Abdelhedi, Ghofrane Araar
 
-En tant que **chef de cuisine**, je veux **connaître le nombre de repas réservés pour chaque service futur** afin de **organiser la préparation des repas**.
+En tant que **chef de cuisine**, je veux **connaître le nombre de repas réservés pour chaque service futur** afin d’**organiser la préparation des repas**.
 
 **Exigences et règles liées :** REQ-F-04 ; RM-20.
 

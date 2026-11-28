@@ -4,7 +4,7 @@
 **Source métier :** `responses.md` (réponses du gestionnaire R1 à R13)  
 **Équipe :** Amira Midani, Eya Ibn Abdelhedi, Ghofrane Araar
 
-En tant que **gestionnaire**, je veux **voir le nombre de réservations, de repas pris et le taux d’absence d’un service passé** afin de **évaluer les absences et le gaspillage lié aux réservations**.
+En tant que **gestionnaire**, je veux **voir le nombre de réservations, de repas pris et le taux d’absence d’un service passé** afin d’**évaluer les absences et le gaspillage lié aux réservations**.
 
 **Exigences et règles liées :** REQ-F-05 ; RM-20, RM-21, RM-23.
 

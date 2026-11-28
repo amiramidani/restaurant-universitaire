@@ -4,7 +4,7 @@
 **Source métier :** `responses.md` (réponses du gestionnaire R1 à R13)  
 **Équipe :** Amira Midani, Eya Ibn Abdelhedi, Ghofrane Araar
 
-En tant que **étudiant**, je veux **annuler une réservation qui m’appartient avant la clôture du service** afin de **récupérer le ticket si je ne souhaite plus venir**.
+En tant qu’**étudiant**, je veux **annuler une réservation qui m’appartient avant la clôture du service** afin de **récupérer le ticket si je ne souhaite plus venir**.
 
 **Exigences et règles liées :** REQ-F-08 ; RM-07 à RM-09.
 
