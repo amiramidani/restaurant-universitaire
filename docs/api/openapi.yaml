@@ -1,0 +1,234 @@
+openapi: 3.0.3
+info:
+  title: API du restaurant universitaire - Réservation des repas
+  version: 1.0.0
+  description: |
+    Contrat de conception du TP3, fondé sur les User Stories US-01, US-05 et US-09,
+    les exigences v2 et les réponses du client R1 à R13.
+    Les identifiants et les routes sont des choix de conception.
+    Les règles d'autorisation dépendent du rôle (étudiant, caissier, chef ou gestionnaire) ;
+    le mécanisme d'authentification reste à définir avec le client.
+
+tags:
+  - name: Réservations
+    description: Réservation d'un déjeuner ou dîner (US-01)
+  - name: Entrée
+    description: Enregistrement du repas pris à l'entrée (US-05)
+  - name: Préparation
+    description: Consultation des quantités à préparer (US-09)
+
+paths:
+  /reservations:
+    post:
+      tags: [Réservations]
+      operationId: creerReservation
+      summary: Réserver un repas (US-01)
+      description: |
+        Un étudiant titulaire d'une carte réserve un seul repas par service.
+        Le service doit être proposé dans les sept jours à venir, avec une place libre.
+        Le déjeuner ferme à la réservation la veille à 18 h ; le dîner le jour même à 10 h.
+        Le dîner protège 100 places pour les résidents jusqu'à la veille à 18 h.
+        Une suspension de 14 jours peut empêcher la réservation après trois absences
+        dans le même mois civil. Une réservation acceptée débite immédiatement un ticket.
+        Le gestionnaire peut agir pour un étudiant malgré la clôture ou la suspension,
+        mais pas outrepasser le solde, l'unicité ou la capacité (R9).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DemandeReservation'
+            example:
+              idEtudiant: ETU-042
+              idService: SRV-2026-03-03-MIDI
+      responses:
+        '201':
+          description: Réservation confirmée et un ticket débité (R2)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationCreee'
+              example:
+                idReservation: RES-1234
+                idEtudiant: ETU-042
+                idService: SRV-2026-03-03-MIDI
+                statut: active
+                soldeTicketsApresReservation: 1
+        '400':
+          description: Demande refusée parce qu'une règle métier n'est pas respectée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+              examples:
+                sansTicket:
+                  summary: Aucun ticket disponible (R4)
+                  value:
+                    code: TICKET_INSUFFISANT
+                    message: La réservation nécessite au moins un ticket disponible.
+                clotureAtteinte:
+                  summary: Heure limite atteinte (R11)
+                  value:
+                    code: RESERVATION_FERMEE
+                    message: Les réservations de ce service sont fermées.
+                capaciteAtteinte:
+                  summary: Service complet (R5)
+                  value:
+                    code: SERVICE_COMPLET
+                    message: La capacité du service est atteinte.
+
+  /passages:
+    post:
+      tags: [Entrée]
+      operationId: enregistrerRepasPris
+      summary: Enregistrer un repas comme pris (US-05)
+      description: |
+        Le caissier lit une carte à l'entrée pour un service donné.
+        Une réservation active correspondante passe à l'état « prise ».
+        La même réservation ne peut pas être comptabilisée deux fois.
+        Aucune nouvelle consommation de ticket n'a lieu à l'entrée :
+        le ticket a déjà été débité lors de la réservation (R2).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DemandePassage'
+            example:
+              numeroCarte: CARTE-042
+              idService: SRV-2026-03-03-MIDI
+      responses:
+        '200':
+          description: Passage enregistré et repas marqué comme pris
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PassageEnregistre'
+              example:
+                idReservation: RES-1234
+                idService: SRV-2026-03-03-MIDI
+                statut: prise
+        '400':
+          description: Aucune réservation valide ou passage déjà enregistré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+              example:
+                code: AUCUNE_RESERVATION_ACTIVE
+                message: Aucun repas réservé et non encore pris pour cette carte et ce service.
+
+  /services/{id}/reservations:
+    get:
+      tags: [Préparation]
+      operationId: consulterReservationsAVenir
+      summary: Consulter le nombre de repas à préparer (US-09)
+      description: |
+        Le chef de cuisine consulte le nombre de réservations actives pour un service futur.
+        Les réservations annulées ne sont pas comptées. Les indicateurs d'absence
+        des services passés restent réservés au gestionnaire (R10).
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identifiant du service de repas à venir
+          schema:
+            type: string
+          example: SRV-2026-03-03-MIDI
+      responses:
+        '200':
+          description: Nombre de réservations actives pour le service demandé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservationsAVenir'
+              example:
+                idService: SRV-2026-03-03-MIDI
+                dateService: '2026-03-03'
+                typeService: dejeuner
+                nombreReservationsActives: 125
+        '400':
+          description: Service invalide ou consultation non autorisée pour ce rôle
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
+              example:
+                code: SERVICE_INVALIDE
+                message: Le service demandé est inconnu ou ne correspond pas à un service futur.
+
+components:
+  schemas:
+    DemandeReservation:
+      type: object
+      required: [idEtudiant, idService]
+      properties:
+        idEtudiant:
+          type: string
+          description: Identifiant de l'étudiant titulaire de la carte
+        idService:
+          type: string
+          description: Identifiant du déjeuner ou du dîner demandé
+
+    ReservationCreee:
+      type: object
+      required: [idReservation, idEtudiant, idService, statut, soldeTicketsApresReservation]
+      properties:
+        idReservation:
+          type: string
+        idEtudiant:
+          type: string
+        idService:
+          type: string
+        statut:
+          type: string
+          enum: [active]
+        soldeTicketsApresReservation:
+          type: integer
+          minimum: 0
+
+    DemandePassage:
+      type: object
+      required: [numeroCarte, idService]
+      properties:
+        numeroCarte:
+          type: string
+        idService:
+          type: string
+
+    PassageEnregistre:
+      type: object
+      required: [idReservation, idService, statut]
+      properties:
+        idReservation:
+          type: string
+        idService:
+          type: string
+        statut:
+          type: string
+          enum: [prise]
+
+    ReservationsAVenir:
+      type: object
+      required: [idService, dateService, typeService, nombreReservationsActives]
+      properties:
+        idService:
+          type: string
+        dateService:
+          type: string
+          format: date
+        typeService:
+          type: string
+          enum: [dejeuner, diner]
+        nombreReservationsActives:
+          type: integer
+          minimum: 0
+
+    Erreur:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
