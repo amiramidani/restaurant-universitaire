@@ -2,7 +2,7 @@
 
 **Projet :** Sujet 8 — Restaurant universitaire  
 **Équipe :** Amira Midani, Eya Ibn Abdelhedi, Ghofrane Araar  
-**Livrable :** TP2 — Exigences v2
+**Livrable :** TP2 — Exigences 
 
 ## 1. Sources et conventions
 
