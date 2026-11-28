@@ -10,9 +10,9 @@
 - **R1 à R13 :** réponses numérotées du gestionnaire dans `responses.md`, à la racine du dépôt.
 - **Conventions :** `REQ-F` désigne une exigence fonctionnelle, `REQ-NF` une exigence non fonctionnelle et `RM` une règle métier. Les statuts sont indiqués dans les tableaux.
 
-## 2. Exigences fonctionnelles — version 2
+## 2. Exigences fonctionnelles 
 
-| ID | Exigence v2 | Évolution / source |
+| ID | Exigence  | Évolution / source |
 |---|---|---|
 | **REQ-F-01** | Le système doit permettre à un étudiant titulaire d'une carte du restaurant de réserver un déjeuner ou un dîner éligible ; la confirmation de la réservation est immédiate. | **Modifiée — R1, R2, R4, R5** (précise l'acteur et le service) |
 | **REQ-F-02** | Le système doit permettre au caissier de contrôler à l'entrée, par lecture de la carte, qu'un repas a été réservé et de l'enregistrer comme « pris ». | **Modifiée — R2, R9** (précise « contrôler l'entrée ») |
