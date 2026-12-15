@@ -3,6 +3,8 @@ Les vérifications suivent l'ordre du diagramme de séquence
 (docs/modeles/sequence-reserver.drawio.png). Les règles sont dans docs/exigences.md."""
 import datetime
 
+CAPACITE = {"dejeuner": 800, "diner": 300}           # RM-12
+PLACES_RESIDENTS = 100                                # RM-15 : places du dîner gardées aux résidents
 FENETRE_JOURS = 7                                     # RM-11
 DUREE_SUSPENSION = datetime.timedelta(days=14)        # RM-22
 JOURS_DU_SERVICE = {"dejeuner": range(0, 6),          # RM-10 : lundi (0) … samedi (5)
@@ -25,6 +27,12 @@ def cloture(service):
         veille = service.date_service - datetime.timedelta(days=1)
         return datetime.datetime.combine(veille, datetime.time(18, 0))
     return datetime.datetime.combine(service.date_service, datetime.time(10, 0))  # le jour même à 10h00
+
+
+def liberation_places_residents(service):
+    """L'heure où les places gardées aux résidents s'ouvrent à tous : la veille à 18h00 (RM-16)."""
+    veille = service.date_service - datetime.timedelta(days=1)
+    return datetime.datetime.combine(veille, datetime.time(18, 0))
 
 
 def fin_suspension(absences, aujourd_hui):
@@ -93,7 +101,24 @@ class ServiceReservation:
                 f"{cloture(service).strftime('%d/%m/%Y à %Hh%M')} ({regle}).")
 
         # 3. Vérifier doublon, quota des résidents et capacité.
-        # À FAIRE : RM-05, RM-15 et RM-12
+        if self.depot.a_deja_reserve(etudiant.id_etudiant, service.id_service):
+            raise RegleNonRespectee(
+                "DEJA_RESERVE",
+                "Vous avez déjà une réservation pour ce service (RM-05).")
+        residents, non_residents = self.depot.compter_reservations(service.id_service)
+        if (service.type == "diner" and not etudiant.resident_cite
+                and maintenant < liberation_places_residents(service)):
+            # Les résidents occupent d'abord leurs 100 places gardées.
+            places_generales_prises = non_residents + max(0, residents - PLACES_RESIDENTS)
+            if places_generales_prises >= CAPACITE["diner"] - PLACES_RESIDENTS:
+                raise RegleNonRespectee(
+                    "QUOTA_NON_RESIDENTS",
+                    "Les 200 places ouvertes aux non-résidents sont prises ; les 100 autres "
+                    "restent gardées aux résidents jusqu'à la veille à 18h00 (RM-15).")
+        if residents + non_residents >= CAPACITE[service.type]:
+            raise RegleNonRespectee(
+                "SERVICE_COMPLET",
+                f"La capacité du service est atteinte ({CAPACITE[service.type]} réservations) (RM-12).")
 
         # 4. Créer la réservation et débiter 1 ticket, en une seule opération (RM-03).
         id_reservation, solde = self.depot.creer_reservation_et_debiter(etudiant, service, maintenant)
