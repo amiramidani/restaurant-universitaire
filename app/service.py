@@ -3,7 +3,10 @@ Les vérifications suivent l'ordre du diagramme de séquence
 (docs/modeles/sequence-reserver.drawio.png). Les règles sont dans docs/exigences.md."""
 import datetime
 
+FENETRE_JOURS = 7                                     # RM-11
 DUREE_SUSPENSION = datetime.timedelta(days=14)        # RM-22
+JOURS_DU_SERVICE = {"dejeuner": range(0, 6),          # RM-10 : lundi (0) … samedi (5)
+                    "diner": range(0, 5)}             #         lundi (0) … vendredi (4)
 
 
 class RegleNonRespectee(Exception):
@@ -14,6 +17,14 @@ class RegleNonRespectee(Exception):
         super().__init__(message)
         self.code = code
         self.message = message
+
+
+def cloture(service):
+    """L'heure où la réservation du service ferme (RM-13, RM-14)."""
+    if service.type == "dejeuner":   # la veille à 18h00 précises
+        veille = service.date_service - datetime.timedelta(days=1)
+        return datetime.datetime.combine(veille, datetime.time(18, 0))
+    return datetime.datetime.combine(service.date_service, datetime.time(10, 0))  # le jour même à 10h00
 
 
 def fin_suspension(absences, aujourd_hui):
@@ -65,7 +76,21 @@ class ServiceReservation:
             raise RegleNonRespectee(
                 "SERVICE_INVALIDE",
                 f"Le service {demande.idService} n'existe pas (attendu : SRV-AAAA-MM-JJ-MIDI ou -SOIR).")
-        # À FAIRE : RM-10, RM-11, RM-13 et RM-14
+        if service.date_service.weekday() not in JOURS_DU_SERVICE[service.type]:
+            raise RegleNonRespectee(
+                "SERVICE_NON_PROPOSE",
+                "Le déjeuner est servi du lundi au samedi, le dîner du lundi au vendredi (RM-10).")
+        ecart = (service.date_service - maintenant.date()).days
+        if ecart < 0 or ecart > FENETRE_JOURS:
+            raise RegleNonRespectee(
+                "HORS_FENETRE",
+                "On réserve un service à venir, au plus 7 jours à l'avance (RM-11).")
+        if maintenant >= cloture(service) and not gestionnaire:
+            regle = "RM-13" if service.type == "dejeuner" else "RM-14"
+            raise RegleNonRespectee(
+                "RESERVATION_FERMEE",
+                f"Les réservations de ce service sont fermées depuis le "
+                f"{cloture(service).strftime('%d/%m/%Y à %Hh%M')} ({regle}).")
 
         # 3. Vérifier doublon, quota des résidents et capacité.
         # À FAIRE : RM-05, RM-15 et RM-12
