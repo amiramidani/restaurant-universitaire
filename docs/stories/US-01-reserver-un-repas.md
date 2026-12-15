@@ -40,17 +40,17 @@ En tant qu’**étudiant titulaire d’une carte du restaurant**, je veux **rés
 
 ## Critères d’acceptation
 
-- [ ] **Étant donné** une carte valide avec deux tickets et un service ouvert disposant de places, **quand** l’étudiant réserve, **alors** le système confirme immédiatement, crée la réservation et débite exactement un ticket (R2, RM-03).
-- [ ] **Étant donné** une carte avec un solde nul, **quand** l’étudiant tente de réserver, **alors** le système refuse sans créer de réservation ni rendre le solde négatif (R4, RM-04).
-- [ ] **Étant donné** une réservation déjà existante pour un service, **quand** le même étudiant tente d’en obtenir une deuxième pour ce service, **alors** la demande est refusée (R4, RM-05).
-- [ ] **Étant donné** une date hors jours de service ou au-delà des sept jours autorisés, **quand** l’étudiant réserve, **alors** la demande est refusée sans débit (R5, RM-10, RM-11).
-- [ ] **Étant donné** un déjeuner avec 800 réservations ou un dîner avec 300 réservations, **quand** une nouvelle réservation est demandée, **alors** elle est refusée pour capacité atteinte (R5, RM-12).
-- [ ] **Étant donné** le lundi à 18 h 00 précises pour le déjeuner du lendemain, **quand** un étudiant réserve, **alors** la demande est refusée car le délai est expiré (R11, RM-13).
-- [ ] **Étant donné** le mardi à 10 h 00 précises pour le dîner du même jour, **quand** un étudiant réserve, **alors** la demande est refusée (R11, RM-14).
-- [ ] **Étant donné** un dîner avant libération des places résidents et 200 places générales occupées, **quand** un non-résident réserve, **alors** la demande est refusée ; un résident peut réserver si une place lui reste accessible (R7, RM-15).
-- [ ] **Étant donné** la veille à 18 h 00 et des places protégées encore libres, **quand** un non-résident réserve, **alors** il peut utiliser l’une de ces places sous réserve du plafond de 300 (R7, RM-16).
-- [ ] **Étant donné** une troisième absence au cours du mois civil le 5 mars, **quand** l’étudiant réserve avant le 19 mars, **alors** la demande est refusée ; à partir du 19 mars elle est recevable si les autres règles sont remplies (R8, RM-22).
-- [ ] **Étant donné** qu’un gestionnaire réserve pour un étudiant après la clôture, **quand** la carte dispose d’un ticket et que capacité et quotas sont respectés, **alors** la réservation est confirmée ; sans ticket elle est refusée (R9, RM-19).
+- [x] **Étant donné** une carte valide avec deux tickets et un service ouvert disposant de places, **quand** l’étudiant réserve, **alors** le système confirme immédiatement, crée la réservation et débite exactement un ticket (R2, RM-03).
+- [x] **Étant donné** une carte avec un solde nul, **quand** l’étudiant tente de réserver, **alors** le système refuse sans créer de réservation ni rendre le solde négatif (R4, RM-04).
+- [x] **Étant donné** une réservation déjà existante pour un service, **quand** le même étudiant tente d’en obtenir une deuxième pour ce service, **alors** la demande est refusée (R4, RM-05).
+- [x] **Étant donné** une date hors jours de service ou au-delà des sept jours autorisés, **quand** l’étudiant réserve, **alors** la demande est refusée sans débit (R5, RM-10, RM-11).
+- [x] **Étant donné** un déjeuner avec 800 réservations ou un dîner avec 300 réservations, **quand** une nouvelle réservation est demandée, **alors** elle est refusée pour capacité atteinte (R5, RM-12).
+- [x] **Étant donné** le lundi à 18 h 00 précises pour le déjeuner du lendemain, **quand** un étudiant réserve, **alors** la demande est refusée car le délai est expiré (R11, RM-13).
+- [x] **Étant donné** le mardi à 10 h 00 précises pour le dîner du même jour, **quand** un étudiant réserve, **alors** la demande est refusée (R11, RM-14).
+- [x] **Étant donné** un dîner avant libération des places résidents et 200 places générales occupées, **quand** un non-résident réserve, **alors** la demande est refusée ; un résident peut réserver si une place lui reste accessible (R7, RM-15).
+- [x] **Étant donné** la veille à 18 h 00 et des places protégées encore libres, **quand** un non-résident réserve, **alors** il peut utiliser l’une de ces places sous réserve du plafond de 300 (R7, RM-16).
+- [x] **Étant donné** une troisième absence au cours du mois civil le 5 mars, **quand** l’étudiant réserve avant le 19 mars, **alors** la demande est refusée ; à partir du 19 mars elle est recevable si les autres règles sont remplies (R8, RM-22).
+- [x] **Étant donné** qu’un gestionnaire réserve pour un étudiant après la clôture, **quand** la carte dispose d’un ticket et que capacité et quotas sont respectés, **alors** la réservation est confirmée ; sans ticket elle est refusée (R9, RM-19).
 
 ## Précisions
 
