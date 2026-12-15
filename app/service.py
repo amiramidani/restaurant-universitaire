@@ -1,5 +1,9 @@
-
+"""Couche Service : applique les règles métier de US-01 « Réserver un repas ».
+Les vérifications suivent l'ordre du diagramme de séquence
+(docs/modeles/sequence-reserver.drawio.png). Les règles sont dans docs/exigences.md."""
 import datetime
+
+DUREE_SUSPENSION = datetime.timedelta(days=14)        # RM-22
 
 
 class RegleNonRespectee(Exception):
@@ -10,6 +14,22 @@ class RegleNonRespectee(Exception):
         super().__init__(message)
         self.code = code
         self.message = message
+
+
+def fin_suspension(absences, aujourd_hui):
+    """La date à partir de laquelle l'étudiant peut de nouveau réserver, s'il est suspendu
+    aujourd'hui ; None sinon (RM-22). La suspension commence à la 3e absence d'un même
+    mois civil et dure 14 jours : 3e absence le 5 mars, réservation possible le 19 mars."""
+    par_mois = {}
+    for jour in sorted(absences):
+        par_mois.setdefault((jour.year, jour.month), []).append(jour)
+    for jours in par_mois.values():
+        if len(jours) >= 3:
+            debut = jours[2]
+            fin = debut + DUREE_SUSPENSION
+            if debut <= aujourd_hui < fin:
+                return fin
+    return None
 
 
 class ServiceReservation:
@@ -28,7 +48,16 @@ class ServiceReservation:
             raise RegleNonRespectee(
                 "ETUDIANT_NON_ELIGIBLE",
                 "Seuls les étudiants titulaires d'une carte du restaurant peuvent réserver (RM-01).")
-        # À FAIRE : RM-04 et RM-22
+        if etudiant.solde_tickets < 1:
+            raise RegleNonRespectee(
+                "TICKET_INSUFFISANT",
+                "La réservation nécessite au moins un ticket disponible (RM-04).")
+        fin = fin_suspension(self.depot.lire_absences(etudiant.id_etudiant), maintenant.date())
+        if fin is not None and not gestionnaire:
+            raise RegleNonRespectee(
+                "ETUDIANT_SUSPENDU",
+                f"Après 3 absences dans le mois, la réservation est suspendue jusqu'au "
+                f"{fin.strftime('%d/%m/%Y')} (RM-22).")
 
         # 2. Charger le service. Vérifier date, service et clôture.
         service = self.depot.lire_service(demande.idService)
