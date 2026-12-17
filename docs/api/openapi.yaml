@@ -32,6 +32,18 @@ paths:
         dans le même mois civil. Une réservation acceptée débite immédiatement un ticket.
         Le gestionnaire peut agir pour un étudiant malgré la clôture ou la suspension,
         mais pas outrepasser le solde, l'unicité ou la capacité (R9).
+      parameters:
+        - name: X-Role
+          in: header
+          required: false
+          description: |
+            Rôle de la personne qui réserve, en attendant que le client précise
+            l'authentification (choix de conception). « gestionnaire » donne la
+            dérogation de RM-19 (clôture et suspension) ; par défaut « etudiant ».
+          schema:
+            type: string
+            enum: [etudiant, gestionnaire]
+            default: etudiant
       requestBody:
         required: true
         content:
